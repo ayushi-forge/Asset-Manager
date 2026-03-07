@@ -1,0 +1,396 @@
+You are a Senior Full-Stack Engineer, AI Systems Architect, and Data Visualization Expert.
+
+Your task is to generate a complete working project called “SmartBatch AI”, an AI-Driven Manufacturing Optimization Platform for Sustainable Batch Production.
+
+The system must allow users to upload batch manufacturing datasets, analyze production performance, compare batches with optimal benchmarks (Golden Signature), and generate AI-based optimization recommendations to reduce energy usage, reduce carbon emissions, and improve yield.
+
+The application must be cleanly structured, modular, scalable, and ready for a hackathon demonstration.
+
+System Architecture
+
+The system must follow this architecture:
+
+User
+ ↓
+React Frontend Dashboard
+ ↓
+FastAPI Backend (hosted on Replit)
+ ↓
+AI Optimization Engine (Python ML)
+ ↓
+SQLite Database
+
+Frontend communicates with backend using REST APIs.
+
+Technology Stack
+
+Frontend
+
+React (Vite)
+
+TypeScript
+
+Tailwind CSS
+
+ShadCN UI
+
+Recharts for charts
+
+Backend
+
+Python
+
+FastAPI
+
+Uvicorn
+
+Database
+
+SQLite (prototype)
+
+Must be easily upgradeable to PostgreSQL
+
+AI Model
+
+Python
+
+Scikit-learn
+
+RandomForestRegressor or regression model
+
+CSV Processing
+
+Pandas
+
+Visualization
+
+Recharts
+
+Deployment
+
+Backend hosted on Replit
+
+Frontend can run locally or be deployed separately
+
+Core System Purpose
+
+The platform must help manufacturers:
+
+Upload batch production datasets
+
+Analyze efficiency metrics
+
+Identify optimal production configurations
+
+Detect inefficiencies
+
+Generate AI-based optimization recommendations
+
+Visualize sustainability improvements
+
+Dataset Structure
+
+The system must accept CSV datasets with the following columns:
+
+batch_id
+energy
+carbon
+yield_rate
+temperature
+machine_speed
+
+Maximum dataset size:
+
+10MB
+
+Maximum rows:
+
+1000 rows
+Database Schema
+
+Table: batch_data
+
+batch_id INTEGER PRIMARY KEY
+energy FLOAT
+carbon FLOAT
+yield_rate FLOAT
+temperature FLOAT
+machine_speed FLOAT
+timestamp DATETIME
+
+Table: optimization_results
+
+batch_id INTEGER
+energy_reduction FLOAT
+carbon_reduction FLOAT
+yield_improvement FLOAT
+recommended_temperature FLOAT
+recommended_machine_speed FLOAT
+Backend Requirements
+
+Create a FastAPI backend with the following endpoints.
+
+POST /upload_batch
+
+Accept CSV batch dataset from frontend.
+
+Steps:
+
+Validate dataset fields
+
+Parse CSV using pandas
+
+Store batch data in SQLite database
+
+GET /batches
+
+Return stored batch data.
+
+POST /analyze_batch
+
+Run AI analysis on stored batch data.
+
+Steps:
+
+Preprocess dataset
+
+Train ML model
+
+Detect Golden Signature batch
+
+Compare other batches against benchmark
+
+Calculate optimization metrics
+
+GET /recommendations
+
+Return AI optimization recommendations.
+
+Example response:
+
+{
+ energy_reduction: 22,
+ carbon_reduction: 18,
+ yield_improvement: 9,
+ recommended_temperature: -5,
+ recommended_machine_speed: -3
+}
+AI Optimization Logic
+
+Model should evaluate:
+
+Energy consumption
+
+Carbon emissions
+
+Yield rate
+
+Temperature influence
+
+Machine speed influence
+
+Optimization goals:
+
+Minimize energy usage
+Minimize carbon emissions
+Maximize yield rate
+
+Golden Signature definition:
+
+The batch with the best yield and lowest energy/carbon combination.
+
+Frontend Requirements
+
+Build a React dashboard UI with the following pages.
+
+Landing Page
+
+Explain:
+
+SmartBatch AI concept
+
+Sustainability benefits
+
+System workflow
+
+Dashboard
+
+Display analytics cards:
+
+Total batches analyzed
+
+Average energy consumption
+
+Average carbon emission
+
+Average yield rate
+
+Upload Page
+
+CSV uploader with:
+
+file validation
+
+upload status
+
+error handling
+
+Batch Analysis Page
+
+Display:
+
+dataset summary
+
+batch table
+
+AI analysis results
+
+Optimization Dashboard
+
+Charts for:
+
+energy consumption
+
+carbon emissions
+
+yield performance
+
+Golden Signature Page
+
+Display optimal batch configuration.
+
+Recommendations Page
+
+Show AI-generated optimization suggestions.
+
+UI / UX Design
+
+Theme: Industrial AI Dashboard
+
+Color palette
+
+Primary
+
+#2563EB
+
+Secondary
+
+#22C55E
+
+Accent
+
+#F59E0B
+
+Background
+
+#0F172A
+
+Card background
+
+#1E293B
+
+Text
+
+#E2E8F0
+
+Muted text
+
+#94A3B8
+
+Layout rules:
+
+sidebar navigation
+
+analytics cards
+
+chart panels
+
+responsive design
+
+desktop optimized
+
+Font:
+
+Inter
+Folder Structure
+
+Generate a clean project structure.
+
+smartbatch-ai/
+
+frontend/
+  components/
+  charts/
+  pages/
+  services/
+  types/
+
+backend/
+  main.py
+  routes.py
+
+database/
+  db.py
+  models.py
+  queries.py
+
+ai_engine/
+  model.py
+  optimizer.py
+  golden_signature.py
+
+preprocessing/
+  clean_data.py
+  feature_engineering.py
+
+data/
+  sample_batches.csv
+
+config/
+  settings.py
+
+requirements.txt
+README.md
+Non Functional Requirements
+
+System must:
+
+load dashboard within 2 seconds
+
+handle datasets up to 1000 rows
+
+show loading states during AI analysis
+
+handle API errors gracefully
+
+maintain clean modular code
+
+Output Requirements
+
+Generate:
+
+Complete backend FastAPI project
+
+AI optimization engine
+
+Database models
+
+CSV upload handling
+
+React frontend dashboard
+
+API service layer
+
+Data visualization charts
+
+Example dataset
+
+README with setup instructions
+
+All code must be clean, modular, and production-ready.
+
+Goal
+
+Deliver a fully functional AI-powered manufacturing optimization platform capable of demonstrating sustainable batch production improvements through data analysis and machine learning.
+
+The project must be hackathon-ready and easily deployable on Replit.
