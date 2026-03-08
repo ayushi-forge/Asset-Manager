@@ -23,8 +23,39 @@ export interface IStorage {
 
 export class DatabaseStorage implements IStorage {
   async getBatches(): Promise<Batch[]> {
-    return await db.select().from(batches).orderBy(desc(batches.timestamp));
-  }
+  return [
+    {
+      id: 1,
+      batchId: 101,
+      energy: 450,
+      carbon: 120,
+      yieldRate: 92.5,
+      temperature: 180,
+      machineSpeed: 85,
+      timestamp: new Date()
+    },
+    {
+      id: 2,
+      batchId: 102,
+      energy: 480,
+      carbon: 135,
+      yieldRate: 89.0,
+      temperature: 185,
+      machineSpeed: 88,
+      timestamp: new Date()
+    },
+    {
+      id: 3,
+      batchId: 103,
+      energy: 420,
+      carbon: 110,
+      yieldRate: 95.2,
+      temperature: 178,
+      machineSpeed: 90,
+      timestamp: new Date()
+    }
+  ] as Batch[];
+}
 
   async getBatchByBatchId(batchId: number): Promise<Batch | undefined> {
     const [batch] = await db.select().from(batches).where(eq(batches.batchId, batchId));
